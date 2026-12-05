@@ -1,0 +1,240 @@
+
+/* GENERAL PAGE STYLING */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f8fa;
+    color: #10243a;
+}
+
+
+/* NAVIGATION BAR */
+
+.navbar {
+    background-color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.logo {
+    color: #10243a;
+    font-size: 25px;
+}
+
+.logo::first-letter {
+    color: #079b9b;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #10243a;
+    font-weight: bold;
+    padding: 12px 18px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    background-color: #078f91;
+    color: white;
+}
+
+
+/* HERO SECTION */
+
+.hero {
+    margin: 24px 4%;
+    padding: 35px 4%;
+    border-radius: 20px;
+    background: linear-gradient(110deg, #075c69, #36c2b2);
+    color: white;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 14px;
+}
+
+.hero p {
+    font-size: 20px;
+    line-height: 1.5;
+    max-width: 700px;
+    margin-bottom: 22px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn {
+    display: inline-block;
+    padding: 14px 22px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.primary-btn {
+    background-color: white;
+    color: #078f91;
+}
+
+.secondary-btn {
+    border: 2px solid white;
+    color: white;
+}
+
+.primary-btn:hover {
+    background-color: #e0f5f3;
+}
+
+.secondary-btn:hover {
+    background-color: white;
+    color: #078f91;
+}
+
+
+/*EXPLORE SECTION*/
+
+.explore {
+    padding: 10px 4% 30px;
+}
+
+.explore h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 28px;
+}
+
+.card-container {
+    display: flex;
+    gap: 22px;
+}
+
+.card {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    background-color: white;
+    padding: 22px;
+    border-radius: 18px;
+    text-decoration: none;
+    color: #10243a;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 7px 18px rgba(0, 0, 0, 0.12);
+}
+
+.card h3:first-child {
+    background-color: #e1f5f2;
+    color: #078f91;
+    padding: 15px;
+    border-radius: 15px;
+    font-size: 30px;
+}
+
+.card p {
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+
+   /* EDUCATIONAL DISCLAIMER */
+
+
+.disclaimer {
+    margin: 0 4% 20px;
+    padding: 18px 22px;
+    background-color: #e1f5f2;
+    border-radius: 15px;
+    line-height: 1.5;
+}
+
+.disclaimer strong {
+    color: #078f91;
+}
+
+
+
+
+@media (max-width: 850px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .card-container {
+        flex-direction: column;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .nav-links {
+        gap: 4px;
+    }
+
+    .nav-links a {
+        padding: 9px;
+        font-size: 14px;
+    }
+
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons a {
+        text-align: center;
+    }
+
+    .explore h2 {
+        font-size: 26px;
+    }
+}

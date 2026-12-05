@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Topics</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+    <h1 class="heading">Explore Health Topics</h1>
+    <p>Select a topic to explore educational information</p>
+
+    <hr>
+
+    <h2>Available Topics</h2>
+
+    <ul>
+        {% for topic in all_topics %}
+
+        <li>
+            <a href="/health/{{ topic }}">
+                {{ topic.title() }}
+            </a>
+            
+        </li>
+
+        {% endfor %}
+    </ul>
+
+    <hr>
+
+    <a href="/">Go back home</a>
+
+</body>
+</html>

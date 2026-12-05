@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health information</title>
+    <link rel="stylesheet" href="../static/style.css">
+</head>
+<body>
+    <h1 class="heading">Health information</h1>
+    
+    <hr>
+
+    <h2>Selected Topics:</h2>
+
+    <h3 class="sub-heading">{{ selected_topic }}</h3>
+
+    {% if topic_description %}
+        <p>{{ topic_description }}</p>
+    {% else %}
+        <p>Sorry, This topic is not available</p>
+    {% endif %}
+
+    <hr>
+
+    <a href="/topics">Explore more topics</a>
+    <a href="/">Go beck to Home</a>
+    
+</body>
+</html>
