@@ -1,0 +1,109 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8fafc;
+    color: #333;
+}
+
+
+/* Navbar */
+
+.navbar {
+    padding: 12px 0;
+}
+
+.navbar-brand {
+    font-size: 22px;
+}
+
+.nav-link {
+    margin-left: 12px;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: #198754 !important;
+}
+
+
+/* Hero Section */
+
+.bg-success {
+    background-color: #198754 !important;
+}
+
+.bg-gradient {
+    background-image: linear-gradient(
+        135deg,
+        #198754,
+        #20a875
+    ) !important;
+}
+
+
+/* Cards */
+
+.card {
+    border-radius: 12px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.10) !important;
+}
+
+
+/* Buttons */
+
+.btn {
+    border-radius: 7px;
+    padding: 9px 18px;
+    transition: 0.3s;
+}
+
+.btn-success {
+    background-color: #198754;
+    border-color: #198754;
+}
+
+.btn-success:hover {
+    background-color: #146c43;
+    border-color: #146c43;
+}
+
+
+/* Headings */
+
+h1, h2, h3, h4 {
+    font-weight: 700;
+}
+
+
+/* Footer */
+
+footer {
+    margin-top: 20px;
+}
+
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .navbar-brand {
+        font-size: 19px;
+    }
+
+    .display-5 {
+        font-size: 32px;
+    }
+
+    .display-4 {
+        font-size: 34px;
+    }
+
+    .card {
+        margin-bottom: 10px;
+    }
+
+}

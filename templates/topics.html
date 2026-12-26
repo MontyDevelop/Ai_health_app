@@ -54,19 +54,31 @@
     <!-- Health Topics Cards -->
     <section class="container py-5">
 
-        <div class="text-center mb-5">
+        <div class="text-center mb-4">
             <h2 class="fw-bold">Available Health Topics</h2>
 
             <p class="text-muted">
-                Select a topic to explore more information.
+                Search and explore different health conditions.
             </p>
         </div>
+
+    <!-- Search Bar -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-6">
+            <input
+                type="text"
+                id="topicSearch"
+                class="form-control form-control-lg"
+                placeholder="Search health topics..."
+            >
+        </div>
+    </div>
 
         <div class="row g-4">
 
             {% for topic in all_topics %}
 
-                <div class="col-md-6 col-lg-4">
+                <div class="col-md-6 col-lg-4 topic-card">
 
                     <div class="card h-100 shadow-sm border-0">
 
@@ -94,6 +106,11 @@
 
             {% endfor %}
 
+            <div id="noResults" class="text-center mt-4" style="display: none;">
+                <h4 class="text-secondary">No Topics Found!</h4>
+                <p class="text-muted">Try Searching with a different health topic.</p>
+            </div>
+
         </div>
 
     </section>
@@ -119,6 +136,53 @@
 
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+    // Get the search box
+    let searchInput = document.getElementById("topicSearch");
+
+    // Get all topic cards
+    let topicCards = document.querySelectorAll(".topic-card");
+    
+    // Get search text
+    let noResults = document.getElementById("noResults");
+
+    // Run this code whenever the user types
+    searchInput.addEventListener("keyup", function() {
+
+        // Get the text entered by the user
+        let searchText = searchInput.value.toLowerCase();
+
+        let foundTopics = 0;
+
+        // Check every topic card
+        topicCards.forEach(function(card) {
+
+            // Get the topic name
+            let topicName = card.querySelector("h4").textContent.toLowerCase();
+
+            // Check whether the topic matches the search
+            if (topicName.includes(searchText)) {
+                card.style.display = "";
+                foundTopics++;
+            }
+            else {
+                card.style.display = "none";
+            }
+
+        });
+
+        if (foundTopics == 0){
+            noResults.style.display = 'block';
+        }else{
+            noResults.style.display = 'none';
+
+        }
+
+    });
+
+</script>
 
 </body>
 </html>

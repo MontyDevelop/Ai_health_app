@@ -1,11 +1,82 @@
 from flask import Flask, render_template
 
 
+
 diseases = {
-    "diabetes": "Diabetes is a chronic condition that affects how your body turns food into energy. It occurs when your body either doesn't make enough insulin or can't use it properly, leading to high blood sugar levels. This condition can cause serious health problems over time, such as heart disease, vision loss, and kidney disease",
-    "asthma": "Asthma is a chronic condition where the airways in the lungs become inflamed, narrow, and produce excess mucus, making it harder to breathe. Symptoms can include coughing, wheezing, chest tightness, and shortness of breath, often triggered by allergens, exercise, or environmental factors. While there’s no cure, proper management—through medication, lifestyle adjustments, and avoiding triggers—can help people live active, healthy lives.",
-    "cancer": "Cancer is a disease where some of the body's cells grow uncontrollably and spread to other parts of the body. It can start almost anywhere in the human body."
+
+    "diabetes": {
+        "description": "Diabetes is a condition that affects how the body regulates blood glucose. It occurs when the body does not produce enough insulin or cannot use insulin effectively.",
+
+        "symptoms": [
+            "Increased thirst",
+            "Frequent urination",
+            "Feeling unusually tired",
+            "Blurred vision"
+        ],
+
+        "risk_factors": [
+            "Family history",
+            "Physical inactivity",
+            "Certain lifestyle and health factors"
+        ],
+
+        "prevention": [
+            "Maintain regular physical activity",
+            "Choose a balanced diet",
+            "Attend recommended health check-ups"
+        ]
+    },
+
+    "asthma": {
+        "description": "Asthma is a long-term condition in which the airways become inflamed and narrowed, sometimes making breathing difficult.",
+
+        "symptoms": [
+            "Coughing",
+            "Wheezing",
+            "Chest tightness",
+            "Shortness of breath"
+        ],
+
+        "risk_factors": [
+            "Family history of asthma",
+            "Allergies",
+            "Exposure to smoke or air pollution"
+        ],
+
+        "prevention": [
+            "Identify and manage personal triggers",
+            "Avoid exposure to tobacco smoke",
+            "Follow a healthcare professional's asthma management plan"
+        ]
+    },
+
+    "cancer": {
+        "description": "Cancer is a group of diseases in which abnormal cells grow uncontrollably and may spread to other parts of the body.",
+
+        "symptoms": [
+            "Unexplained changes in the body",
+            "Unusual lumps or swelling",
+            "Unexplained weight changes",
+            "Persistent unusual pain"
+        ],
+
+        "risk_factors": [
+            "Tobacco use",
+            "Certain infections",
+            "Family history",
+            "Some environmental exposures"
+        ],
+
+        "prevention": [
+            "Avoid tobacco",
+            "Follow recommended screening guidance",
+            "Maintain healthy lifestyle habits",
+            "Follow recommended vaccination guidance"
+        ]
+    }
+
 }
+
 
 
 app = Flask(__name__)
@@ -34,12 +105,12 @@ def topics():
 @app.route("/health/<topic>")
 def health_info(topic):
     
-    description = diseases.get(topic.lower())
+    topic_data = diseases.get(topic.lower())
 
     return render_template(
         "health_info.html",
         selected_topic = topic.title(),
-        topic_description = description
+        topic_data = topic_data
     )
 
 
